@@ -1,0 +1,81 @@
+/*
+  Control básico de motores para mBot
+  Placa: MeCore
+  Motores conectados en M1 y M2 (integrados)
+  
+  Funciones:
+    - Adelante
+    - Atrás
+    - Girar izquierda
+    - Girar derecha
+    - Parar
+*/
+
+#include "MeMCore.h"
+
+// ============ MOTORES ============
+// M1 = motor izquierdo, M2 = motor derecho
+MeDCMotor motorIzquierdo(M1);
+MeDCMotor motorDerecho(M2);
+
+// ============ VELOCIDAD ============
+// Valores entre 0 y 255
+int velocidad = 200;
+
+// ============ FUNCIONES DE MOVIMIENTO ============
+
+void adelante() {
+  motorIzquierdo.run(velocidad);
+  motorDerecho.run(-velocidad);  // negativo porque el motor está espejado
+}
+
+void atras() {
+  motorIzquierdo.run(-velocidad);
+  motorDerecho.run(velocidad);
+}
+
+void girarIzquierda() {
+  motorIzquierdo.run(-velocidad);
+  motorDerecho.run(-velocidad);
+}
+
+void girarDerecha() {
+  motorIzquierdo.run(velocidad);
+  motorDerecho.run(velocidad);
+}
+
+void parar() {
+  motorIzquierdo.stop();
+  motorDerecho.stop();
+}
+
+// ============ SETUP ============
+void setup() {
+  // Secuencia de prueba al arrancar
+  adelante();
+  delay(2000);   // avanza 2 segundos
+
+  parar();
+  delay(500);
+
+  atras();
+  delay(2000);   // retrocede 2 segundos
+
+  parar();
+  delay(500);
+
+  girarIzquierda();
+  delay(1000);   // gira a la izquierda 1 segundo
+
+  parar();
+  delay(500);
+
+  girarDerecha();
+  delay(1000);   // gira a la derecha 1 segundo
+
+  parar();
+}
+
+void loop() {
+  // nada por accá
+}
